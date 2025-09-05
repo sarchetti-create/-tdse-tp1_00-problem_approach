@@ -1,0 +1,36 @@
+Archetti Santiago 110707
+Curso 2. 
+Cosas a gestionar:
+accesos, pagos automaticos, monitorización de ocupación en los estacionamientos. 
+Se va a simular con leds, pulsadores y llaves en on y off.
+
+Diseño general: 
+El sistema de estacionamiento cuenta con un punto de ingreso controlado por una barrera automática.
+ El acceso del vehículo se detecta mediante un Loop Detector en el suelo y un IR Photo Cell para verificar la presencia. 
+El usuario dispone de un botón manual o un control remoto inalámbrico para solicitar la apertura. 
+Una vez validado el pago a través del Parking Control System, el sistema envía la señal al actuador (Barrier) para levantar la barrera y permitir el ingreso.
+PARTE 03:
+Sensor → Proceso
+
+Los sensores generan señales binarias (0 = inactivo, 1 = activo).
+
+Ejemplo: Loop Detector activo (1) → hay vehículo sobre la bobina.
+
+Proceso → Actuador
+
+El sistema interpreta los sensores y decide la acción.
+
+Ejemplo: Si hay vehículo y se autorizó el acceso → enviar señal al actuador (Barrier = UP).
+
+Actuador
+
+Responde al comando del proceso.
+
+Ejemplo: Barrier: DOWN (cerrada) o UP (abierta).
+
+PARTE 04: 
+Un Evento es el cambio de estado de un sensor (ejemplo: EV_BTN_PRESSED).
+
+Una Acción es lo que ejecuta el sistema en respuesta (ejemplo: ST_BARRIER_UP).
+
+EV_BTM_NOT_PRESSED--> ST_BARRIER_DOWN  
